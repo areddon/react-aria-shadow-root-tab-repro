@@ -7,7 +7,18 @@ into a container next to the app (what `UNSAFE_PortalProvider` does). On the pag
 moves focus to the element after the trigger, and Shift+Tab off its first element to the element before it, as the
 `FocusScope` comment describes. Inside a shadow root, focus is lost instead.
 
-## Run
+## Try it by hand
+
+```sh
+npm install
+npm start
+```
+
+Open http://localhost:3000 (or the repo in [StackBlitz](https://stackblitz.com/github/areddon/react-aria-shadow-root-tab-repro)).
+Choose “Inside a shadow root”, press “Open”, Tab to “Last in panel”, then press Tab again. Focus should move to “After
+trigger” and the overlay should close, as it does with “On the page”.
+
+## Run the check
 
 ```sh
 npm install

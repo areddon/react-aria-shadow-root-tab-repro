@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "esbuild src/main.tsx --bundle --format=esm --outfile=public/main.js --jsx=automatic --define:process.env.NODE_ENV='\"development\"' --servedir=public --serve=3000",
     "build": "esbuild src/main.tsx --bundle --format=esm --outfile=public/main.js --jsx=automatic --define:process.env.NODE_ENV='\"development\"'",
     "check": "node check.mjs"
   },
