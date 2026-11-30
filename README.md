@@ -14,9 +14,17 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000 (or the repo in [StackBlitz](https://stackblitz.com/github/areddon/react-aria-shadow-root-tab-repro)).
-Choose “Inside a shadow root”, press “Open”, Tab to “Last in panel”, then press Tab again. Focus should move to “After
-trigger” and the overlay should close, as it does with “On the page”.
+Open http://localhost:3000, or open the repo in
+[StackBlitz](https://stackblitz.com/github/areddon/react-aria-shadow-root-tab-repro). The page renders inside a shadow
+root and lists the steps:
+
+1. Click **Open**. Focus moves to “First in panel”.
+2. Press Tab once. Focus moves to “Last in panel”.
+3. Press Tab again.
+
+Expected: focus moves to “After trigger” and the overlay closes. In a shadow root, focus is lost and the overlay stays
+open. The link at the top of the page switches to rendering on the page, where it works. The page shows where focus is
+after each step.
 
 ## Run the check
 

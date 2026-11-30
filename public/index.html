@@ -1,10 +1,42 @@
 <!doctype html>
 <html>
-  <head><meta charset="utf-8" /><title>React Aria: Tab off a portaled panel in a shadow root</title></head>
+  <head>
+    <meta charset="utf-8" />
+    <title>React Aria: Tab off a portaled overlay in a shadow root</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+      .mode { padding: 8px 12px; border: 1px solid #999; border-radius: 6px; }
+      #root { margin: 24px 0; padding: 16px; border: 1px dashed #999; }
+      :focus { outline: 3px solid #06c; }
+    </style>
+  </head>
   <body>
-    <p><a href="?shadow=0">On the page</a> · <a href="?shadow=1">Inside a shadow root</a></p>
-    <p>Press “Open”, Tab to “Last in panel”, then press Tab again. Focus should move to “After trigger”.</p>
+    <h1>Tab off a portaled overlay in a shadow root</h1>
+    <p class="mode" id="mode"></p>
+    <ol>
+      <li>Click <b>Open</b>. Focus moves to “First in panel”.</li>
+      <li>Press <kbd>Tab</kbd> once. Focus moves to “Last in panel”.</li>
+      <li>Press <kbd>Tab</kbd> again.</li>
+    </ol>
+    <p><b>Expected:</b> focus moves to “After trigger” and the overlay closes. This is what happens on the page.</p>
+    <p><b>In a shadow root:</b> focus is lost (it lands on the page body) and the overlay stays open.</p>
+    <p>Focus is on: <b id="focus">nothing yet</b> · Overlay: <b id="open">closed</b></p>
     <div id="root"></div>
+    <script>
+      const inShadow = new URLSearchParams(location.search).get('shadow') !== '0';
+      document.getElementById('mode').innerHTML = inShadow
+        ? 'Rendering <b>inside a shadow root</b> (shows the bug). <a href="?shadow=0">Switch to rendering on the page</a> to compare.'
+        : 'Rendering <b>on the page</b> (works). <a href="?shadow=1">Switch to rendering inside a shadow root</a> to see the bug.';
+      const report = () => {
+        let active = document.activeElement;
+        while (active && active.shadowRoot && active.shadowRoot.activeElement) active = active.shadowRoot.activeElement;
+        const root = document.getElementById('root');
+        const isBody = !active || active === document.body;
+        document.getElementById('focus').textContent = isBody ? 'the page body (focus is lost)' : active.textContent || active.tagName;
+        document.getElementById('open').textContent = (root.shadowRoot || document).querySelector('[aria-label="panel"]') ? 'open' : 'closed';
+      };
+      for (const type of ['focusin', 'focusout', 'keyup', 'click']) document.addEventListener(type, () => setTimeout(report, 50));
+    </script>
     <script type="module" src="main.js"></script>
   </body>
 </html>

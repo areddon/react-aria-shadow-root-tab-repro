@@ -7,7 +7,7 @@ import { FocusScope, useOverlay } from 'react-aria';
 import { enableShadowDOM } from 'react-stately/private/flags/flags';
 
 const params = new URLSearchParams(location.search);
-const inShadow = params.get('shadow') === '1';
+const inShadow = params.get('shadow') !== '0';
 
 // useOverlay + FocusScope with restoreFocus, portaled to a container next to the app (as UNSAFE_PortalProvider would)
 function HooksPanel({ onClose, container }: { onClose: () => void; container: Element }) {
