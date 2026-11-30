@@ -29,7 +29,7 @@ webkit   shadow  Tab: focus=BODY open=true          Shift+Tab: focus=BODY open=t
 
 ## Cause
 
-In `useRestoreFocus`'s Tab handler (`packages/@react-aria/focus/src/FocusScope.tsx`):
+In `useRestoreFocus`'s Tab handler (`packages/react-aria/src/focus/FocusScope.tsx`):
 
 ```ts
 let focusedElement = ownerDocument.activeElement as FocusableElement;
